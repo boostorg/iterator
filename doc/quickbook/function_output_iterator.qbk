@@ -10,6 +10,12 @@ proxy object.
 
 [h2 Example]
 
+    #include <boost/iterator/function_output_iterator.hpp>
+    #include <algorithm>
+    #include <iostream>
+    #include <string>
+    #include <vector>
+
     struct string_appender
     {
         string_appender(std::string& s)
