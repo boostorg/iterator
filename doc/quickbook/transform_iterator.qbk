@@ -158,6 +158,26 @@ mutable iterator (as defined in the old iterator requirements).
 `transform_iterator<F2, Y, R2, V2>` if and only if `X` is
 interoperable with `Y`.
 
+[heading Comparators for indexed access]
+
+With a writable random access `transform_iterator`, `it[n]` can return a
+proxy that converts to the iterator's reference type. Some implementations
+of `std::sort`, including libc++ 22, use indexed access when calling the
+comparator. If the comparator deduces template arguments from the shape
+of the element type, deduction can fail on the proxy because it does not
+consider the conversion.
+
+For example, with an iterator whose reference type is `Widget&`, a
+comparator taking specific references lets the conversion take place:
+
+```
+std::sort(first, last, [](Widget const& a, Widget const& b) {
+    return a.key < b.key;
+});
+```
+
+See [@https://github.com/llvm/llvm-project/issues/223290 LLVM issue 223290].
+
 [h3 Operations]
 
 In addition to the operations required by the [link iterator.specialized.transform.concepts concepts] modeled by
