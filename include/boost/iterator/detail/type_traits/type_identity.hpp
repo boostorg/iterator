@@ -8,7 +8,7 @@
 /*!
  * \file iterator/detail/type_traits/type_identity.hpp
  *
- * This header contains definition of \c negation type trait.
+ * This header contains definition of \c type_identity type trait.
  */
 
 #ifndef BOOST_ITERATOR_DETAIL_TYPE_TRAITS_TYPE_IDENTITY_HPP_INCLUDED_
