@@ -67,7 +67,7 @@ potentially fail. It is recommended to use `std::shared_ptr` directly.]
 
 The class template `shared_container_iterator` is the shared container
 iterator type. The `Container` template type argument must model the
-[@http://www.sgi.com/tech/stl/Container.html Container] concept.
+[@https://stl.boost.org/Container.html Container] concept.
 
 [h2 Example]
 
@@ -134,7 +134,7 @@ as the base iterator (`Container::iterator`).
 
 The `shared_container_iterator` type implements the member functions
 and operators required of the
-[@http://www.sgi.com/tech/stl/RandomAccessIterator.html Random Access
+[@https://stl.boost.org/RandomAccessIterator.html Random Access
 Iterator] concept, though only operations defined for the base
 iterator will be valid. In addition it has the following constructors:
 
